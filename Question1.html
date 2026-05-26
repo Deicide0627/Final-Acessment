@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sibu Zoo | Wildlife Sanctuary & Conservation</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary-fixed-variant": "#23501e",
+                    "surface-container-highest": "#e3e2df",
+                    "outline": "#72796e",
+                    "primary-fixed-dim": "#a1d494",
+                    "on-background": "#1b1c1a",
+                    "on-tertiary-fixed": "#231b00",
+                    "on-primary": "#ffffff",
+                    "inverse-primary": "#a1d494",
+                    "outline-variant": "#c2c9bb",
+                    "surface-bright": "#faf9f5",
+                    "secondary-fixed": "#ffdcc5",
+                    "on-tertiary": "#ffffff",
+                    "tertiary": "#715c00",
+                    "surface-variant": "#e3e2df",
+                    "on-primary-fixed": "#002201",
+                    "on-secondary-container": "#794e2e",
+                    "primary-container": "#2d5a27",
+                    "on-surface-variant": "#42493e",
+                    "background": "#faf9f5",
+                    "inverse-on-surface": "#f2f1ed",
+                    "inverse-surface": "#2f312e",
+                    "surface-dim": "#dbdad6",
+                    "tertiary-container": "#c7a938",
+                    "on-primary-container": "#9dd090",
+                    "tertiary-fixed": "#ffe17a",
+                    "surface": "#faf9f5",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary-fixed-dim": "#f4bb92",
+                    "error-container": "#ffdad6",
+                    "error": "#ba1a1a",
+                    "on-tertiary-fixed-variant": "#554500",
+                    "primary": "#154212",
+                    "surface-container-low": "#f4f4f0",
+                    "surface-tint": "#3b6934",
+                    "primary-fixed": "#bcf0ae",
+                    "on-error": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "surface-container-high": "#e9e8e4",
+                    "on-secondary-fixed-variant": "#653d1e",
+                    "on-surface": "#1b1c1a",
+                    "tertiary-fixed-dim": "#e4c451",
+                    "on-secondary": "#ffffff",
+                    "secondary": "#805533",
+                    "on-tertiary-container": "#4d3e00",
+                    "on-secondary-fixed": "#301400",
+                    "surface-container": "#efeeea",
+                    "secondary-container": "#fdc39a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "stack-sm": "12px",
+                    "stack-md": "24px",
+                    "margin-mobile": "20px",
+                    "unit": "8px",
+                    "container-max": "1280px",
+                    "margin-desktop": "64px",
+                    "gutter": "24px",
+                    "stack-lg": "48px"
+            },
+            "fontFamily": {
+                    "body-md": ["Merriweather"],
+                    "label-md": ["Plus Jakarta Sans"],
+                    "headline-xl": ["Plus Jakarta Sans"],
+                    "headline-md": ["Plus Jakarta Sans"],
+                    "headline-lg-mobile": ["Plus Jakarta Sans"],
+                    "body-lg": ["Merriweather"],
+                    "button": ["Plus Jakarta Sans"],
+                    "headline-lg": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                    "body-md": ["16px", {"lineHeight": "26px", "fontWeight": "400"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "30px", "fontWeight": "400"}],
+                    "button": ["16px", {"lineHeight": "24px", "fontWeight": "700"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .card-shadow {
+            box-shadow: 0px 4px 20px rgba(45, 90, 39, 0.08);
+        }
+        .card-hover:hover {
+            box-shadow: 0px 8px 30px rgba(45, 90, 39, 0.12);
+            transform: translateY(-2px);
+            border: 1px solid #c2c9bb;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        .leaf-list li::before {
+            content: 'eco';
+            font-family: 'Material Symbols Outlined';
+            margin-right: 8px;
+            color: #2d5a27;
+            font-size: 18px;
+            vertical-align: middle;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface selection:bg-primary/20 selection:text-primary relative">
+<header class="bg-surface/90 dark:bg-inverse-surface/90 backdrop-blur-md docked full-width top-0 sticky shadow-sm dark:shadow-none z-50">
+<nav class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop py-4 max-w-container-max mx-auto">
+<div class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed-dim">Sibu Zoo</div>
+<div class="hidden md:flex items-center gap-8">
+<a class="font-button text-button text-primary dark:text-primary-fixed-dim border-b-2 border-primary dark:border-primary-fixed-dim pb-1" href="#background">Background</a>
+<a class="font-button text-button text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors" href="#entrance-fees">Entrance Fees</a>
+<a class="font-button text-button text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors" href="#special-offers">Special Offers</a>
+<a class="font-button text-button text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors" href="#contact">Contact</a>
+</div>
+<button onclick="openModal('Online Booking', 'Our digital ticketing system is currently undergoing maintenance. Please purchase your tickets directly at the zoo entrance counter upon arrival.')" class="bg-tertiary-container hover:bg-tertiary text-on-tertiary-container hover:text-on-tertiary transition-all px-6 py-2 rounded-lg font-button text-button active:scale-95">
+                Book Tickets
+</button>
+</nav>
+</header>
+<main>
+<section class="relative min-h-[819px] flex items-center overflow-hidden" id="background">
+<div class="absolute inset-0 z-0">
+<img class="w-full h-full object-cover" data-alt="A cinematic, wide-angle shot of a lush tropical rainforest environment inside a modern zoo sanctuary. Sunlight filters through dense green canopies of exotic plants, illuminating a clean, naturalistic habitat. The atmosphere is serene and misty, reflecting a wildhaven sanctuary aesthetic with deep forest greens and organic textures. Professional nature photography style with a warm, welcoming light-mode feel." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBwWbrbrrGiCe2VzDssdF0DC9ODWNDiiUJdLBYaUx6ok1t-THj7JyuLEEftITGMAtMAHbOJLOtdiq6wx6fxydLA5V6kBxGNpb_r25v4UsJxHOsEHXoDMiDxVZZvqNaWBy-b9hA36p-Cj2cMx1I6Illh6h_SaBtI4A7cHXbssV0MEHC0NNUgHFcz3o9eO4oBBx3XLQjrW3ucO2pEWBTc_RQOiIb_KcSADgzDUKXZeIqR2zPewG7qXO7BN7ipvFpoAR4PcEAyNK_aCSLV"/>
+<div class="absolute inset-0 bg-gradient-to-r from-surface via-surface/40 to-transparent"></div>
+</div>
+<div class="relative z-10 w-full px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto py-stack-lg">
+<div class="max-w-2xl">
+<span class="inline-block bg-primary-fixed text-on-primary-fixed px-4 py-1 rounded-full font-label-md text-label-md mb-4">A Local Landmark</span>
+<h1 class="font-headline-xl text-headline-xl text-primary mb-stack-sm leading-tight">Welcome to the Heart of Sarawak's Wild</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-stack-md">Sibu Zoo is dedicated to the preservation of nature's wonder. Our mission is to inspire conservation through education and up-close encounters with the world's most incredible species.</p>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<div class="bg-surface-container-low/80 backdrop-blur p-stack-md rounded-xl border border-outline-variant">
+<span class="material-symbols-outlined text-primary text-3xl mb-2">potted_plant</span>
+<h3 class="font-headline-md text-headline-md mb-2">Exotic Birds</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Home to vibrant hornbills and rare tropical species in immersive aviaries.</p>
+</div>
+<div class="bg-surface-container-low/80 backdrop-blur p-stack-md rounded-xl border border-outline-variant">
+<span class="material-symbols-outlined text-primary text-3xl mb-2">cruelty_free</span>
+<h3 class="font-headline-md text-headline-md mb-2">Primate Sanctuary</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Leading regional efforts in primate rehabilitation and conservation research.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="py-stack-lg bg-surface" id="entrance-fees">
+<div class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto text-center mb-stack-lg">
+<h2 class="font-headline-lg text-headline-lg text-primary mb-2">Plan Your Visit</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Affordable access to nature for everyone.</p>
+</div>
+<div class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<div class="md:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-gutter">
+<div class="bg-surface-container-lowest p-stack-md rounded-xl card-shadow card-hover transition-all border border-transparent">
+<div class="flex justify-between items-start mb-4">
+<h3 class="font-headline-md text-headline-md text-on-surface">Adults</h3>
+<div class="text-primary font-headline-md text-headline-md">RM15.00</div>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">Valid for one adult aged 13-59.</p>
+<ul class="leaf-list font-body-md text-body-md text-on-surface-variant space-y-2">
+<li>All habitats access</li>
+<li>Daily keeper talks</li>
+</ul>
+</div>
+<div class="bg-surface-container-lowest p-stack-md rounded-xl card-shadow card-hover transition-all border border-transparent">
+<div class="flex justify-between items-start mb-4">
+<h3 class="font-headline-md text-headline-md text-on-surface">Children</h3>
+<div class="text-primary font-headline-md text-headline-md">RM8.00</div>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">Valid for children aged 3-12.</p>
+<ul class="leaf-list font-body-md text-body-md text-on-surface-variant space-y-2">
+<li>Kid's Discovery Zone</li>
+<li>Interactive feeding</li>
+</ul>
+</div>
+<div class="bg-surface-container-lowest p-stack-md rounded-xl card-shadow card-hover transition-all border border-transparent">
+<div class="flex justify-between items-start mb-4">
+<h3 class="font-headline-md text-headline-md text-on-surface">Seniors</h3>
+<div class="text-primary font-headline-md text-headline-md">RM10.00</div>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">Valid for seniors (60+) with valid ID.</p>
+<ul class="leaf-list font-body-md text-body-md text-on-surface-variant space-y-2">
+<li>Priority seating</li>
+<li>Easy-access trails</li>
+</ul>
+</div>
+<div class="bg-surface-container-lowest p-stack-md rounded-xl card-shadow card-hover transition-all border border-transparent">
+<div class="flex justify-between items-start mb-4">
+<h3 class="font-headline-md text-headline-md text-on-surface">Students</h3>
+<div class="text-primary font-headline-md text-headline-md">RM10.00</div>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">Valid with valid student ID.</p>
+<ul class="leaf-list font-body-md text-body-md text-on-surface-variant space-y-2">
+<li>Research materials access</li>
+<li>Educational workshop</li>
+</ul>
+</div>
+</div>
+<div class="flex flex-col gap-gutter">
+<div class="bg-secondary-container p-stack-md rounded-xl border border-secondary transition-all">
+<div class="flex justify-between items-start mb-4">
+<h3 class="font-headline-md text-headline-md text-on-secondary-container">Family Package</h3>
+<div class="text-on-secondary-container font-headline-md text-headline-md">RM40.00</div>
+</div>
+<p class="font-body-md text-body-md text-on-secondary-container/80 mb-4">Special rate for families (2 adults + 2 children).</p>
+<div class="bg-surface-container-lowest/40 p-3 rounded-lg text-on-secondary-container font-label-md">
+                            Most popular for weekends!
+                        </div>
+</div>
+<div class="bg-primary-container p-stack-md rounded-xl border border-primary transition-all text-on-primary-container">
+<div class="flex justify-between items-start mb-4">
+<h3 class="font-headline-md text-headline-md">Sibu Citizen</h3>
+<div class="font-headline-md text-headline-md">RM100.00</div>
+</div>
+<p class="font-body-md text-body-md mb-4 opacity-90">Unlimited entry for one year. Exclusive for Sibu residents.</p>
+<div class="flex gap-2 mb-4">
+<span class="bg-on-primary-container/20 px-2 py-1 rounded text-xs">Yearly Subscription</span>
+<span class="bg-on-primary-container/20 px-2 py-1 rounded text-xs">Local Priority</span>
+</div>
+<button onclick="openModal('Sibu Citizen Program', 'To register as a Sibu Citizen member, please bring a copy of your IC showing a registered Sibu address to our front desk. Memberships are processed instantly.')" class="w-full bg-primary-fixed text-on-primary-fixed py-2 rounded-lg font-button hover:bg-white transition-colors">Join the Program</button>
+</div>
+</div>
+</div>
+</section>
+<section class="py-stack-lg bg-surface-container-low" id="special-offers">
+<div class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<div class="flex items-center gap-4 mb-stack-md">
+<h2 class="font-headline-lg text-headline-lg text-primary">Limited Offers</h2>
+<div class="h-[2px] flex-grow bg-outline-variant"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<div class="md:col-span-7 bg-white rounded-2xl overflow-hidden card-shadow flex flex-col md:flex-row">
+<div class="md:w-1/2 relative min-h-[240px]">
+<img class="absolute inset-0 w-full h-full object-cover" data-alt="A group of diverse travelers laughing and enjoying a nature walk together in a bright, sun-drenched wildlife park. The style is airy and joyful, with warm earth tones and professional lifestyle photography. Lush greenery and organic textures are visible in the background, maintaining a consistent modern-organic brand identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAVTtcNYH0JSsYaHHYqoT2PeGiHFL9_Z-mdphtFdJX9YkSMex_SQ0ykY5JMi4uu8W6e_zuepsfOeqk0ifvFkYY47Tr4Ntt2HlsopFO0x_8_YADs-lgyOwQPlVK3zdSO961RnKkOvmHd4yCDph-0-E0uFZXZ040JAbFPgcXhoDLEA48wRcTeeTpjEF91PtpFpk63nrixqePq1MJmC__4vDqtLKq9vyjpQN3sg3Wsxf3iiWXf3Wl_EoQMl2edjZpuaQRF4AhjkC_2Kgq3"/>
+</div>
+<div class="md:w-1/2 p-stack-md flex flex-col justify-center">
+<span class="text-tertiary font-label-md uppercase tracking-wider mb-2">Group Benefit</span>
+<h3 class="font-headline-lg text-headline-lg mb-4 text-on-surface">Group Discount</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">Planning a field trip or corporate outing? Groups of 10 or more receive an automatic 15% discount on all entry categories.</p>
+<button onclick="openModal('Group Discount Inquiry', 'Please send an email to groups@sibuzoo.my detailing your estimated group size, preferred date of visit, and organization name. Our group coordinator will reply within 24 hours.')" class="border-2 border-secondary text-secondary font-button py-2 px-6 rounded-lg self-start hover:bg-secondary hover:text-white transition-all">Enquire Now</button>
+</div>
+</div>
+<div class="md:col-span-5 bg-tertiary-container rounded-2xl p-stack-md flex flex-col justify-between relative overflow-hidden group">
+<div class="relative z-10">
+<span class="bg-on-tertiary-container text-tertiary-fixed px-3 py-1 rounded-full font-label-md text-xs mb-4 inline-block">Season Special</span>
+<h3 class="font-headline-lg text-headline-lg text-on-tertiary-container mb-2">Holiday Special</h3>
+<p class="font-body-md text-body-md text-on-tertiary-container/80">Every adult ticket purchased during the holidays includes a complimentary bird show voucher.</p>
+</div>
+<div class="mt-stack-md relative z-10">
+<div class="text-4xl font-bold text-on-tertiary-container mb-4">FREE</div>
+<p class="font-label-md text-on-tertiary-container opacity-60">Exotic Bird Show Voucher</p>
+</div>
+<div class="absolute -right-8 -bottom-8 w-48 h-48 bg-tertiary/10 rounded-full group-hover:scale-110 transition-transform duration-500"></div>
+</div>
+</div>
+</div>
+</section>
+<section class="py-stack-lg bg-surface" id="contact">
+<div class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<div class="bg-surface-container p-gutter md:p-stack-lg rounded-3xl grid grid-cols-1 md:grid-cols-2 gap-stack-lg">
+<div class="space-y-stack-md">
+<h2 class="font-headline-lg text-headline-lg text-primary">Get in Touch</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Have questions about your visit or our conservation programs? Our team is here to help.</p>
+<div class="space-y-4">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">call</span>
+</div>
+<span class="font-body-md text-body-md">+60 84-123 456</span>
+</div>
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">mail</span>
+</div>
+<span class="font-body-md text-body-md">info@sibuzoo.my</span>
+</div>
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">location_on</span>
+</div>
+<span class="font-body-md text-body-md">Jalan Zoo, Sibu, Sarawak, Malaysia</span>
+</div>
+</div>
+<a href="https://www.google.com/maps/search/?api=1&query=Sibu+Sarawak" target="_blank" class="block h-64 rounded-xl overflow-hidden relative cursor-pointer group shadow-sm hover:shadow-md transition-shadow">
+<img class="absolute inset-0 w-full h-full object-cover grayscale contrast-125 opacity-40 group-hover:grayscale-0 group-hover:opacity-80 transition-all duration-500" data-alt="A stylized aerial view of a botanical garden or zoo area in Sarawak, Malaysia..." data-location="Sibu" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD1f0QwGDvKm65x0UYy_9pRnjAxZlNHgBL7NgQcCehA5PCgNlcPx2vL7Jcc4mhivqpYeBekLKuIWVwAjCYXRBBHXE532TQehpYaiSoK4f4dDMGH7pkYB0zKBBTc-z7Qrw0fhdr6WLXA3cpePJ7EByNSHTww-KwEC85v3mDotf9GsOy3B-Kmi9CkhsEJNKQNXMz6PemIVLy5tA_p1mDUqwpQluoS1prlDVqNyni0pXHyyhk2dZ-d2hAfI8Qh2BsweAKSup4Kbtul7rK8"/>
+<div class="absolute inset-0 flex items-center justify-center bg-black/10 group-hover:bg-transparent transition-colors duration-500 pointer-events-none">
+<div class="bg-primary p-4 rounded-full shadow-lg animate-bounce">
+<span class="material-symbols-outlined text-white">location_on</span>
+</div>
+<span class="absolute mt-24 bg-surface text-primary font-label-md px-4 py-1 rounded-full shadow opacity-0 group-hover:opacity-100 transition-opacity duration-300">Open in Google Maps</span>
+</div>
+</a>
+</div>
+<div class="bg-surface-container-lowest p-stack-md rounded-2xl shadow-sm border border-outline-variant">
+<form action="#" class="space-y-4" onsubmit="event.preventDefault(); openModal('Message Sent successfully!', 'Thank you for reaching out to us. A member of the Sibu Zoo support team will review your message and reply via email within 1-2 business days.'); this.reset();">
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1" for="name">Name</label>
+<input class="w-full bg-surface-container-low border border-secondary text-on-surface rounded-lg px-4 py-2 focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all" id="name" required="" type="text"/>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1" for="email">Email</label>
+<input class="w-full bg-surface-container-low border border-secondary text-on-surface rounded-lg px-4 py-2 focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all" id="email" required="" type="email"/>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1" for="message">Message</label>
+<textarea class="w-full bg-surface-container-low border border-secondary text-on-surface rounded-lg px-4 py-2 focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all" id="message" required="" rows="4"></textarea>
+</div>
+<button class="w-full bg-primary text-white py-3 rounded-lg font-button hover:bg-on-primary-fixed-variant transition-all active:scale-95 flex items-center justify-center gap-2" type="submit">
+                                Send Message
+                                <span class="material-symbols-outlined">send</span>
+</button>
+</form>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer class="bg-surface-container-high dark:bg-inverse-surface border-t border-outline-variant dark:border-outline">
+<div class="flex flex-col md:flex-row justify-between items-center w-full px-margin-mobile md:px-margin-desktop py-stack-md max-w-container-max mx-auto">
+<div class="mb-stack-sm md:mb-0 text-center md:text-left">
+<div class="font-headline-md text-headline-md text-primary dark:text-primary-fixed-dim mb-2">Sibu Zoo</div>
+<p class="font-body-md text-body-md text-on-surface dark:text-inverse-on-surface">© 2024 Sibu Zoo. Preserving nature's wonder for future generations.</p>
+</div>
+<div class="flex flex-wrap justify-center gap-6">
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors" href="#">Privacy Policy</a>
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors" href="#">Terms of Service</a>
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors" href="#">Park Map</a>
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors" href="#">Conservation Programs</a>
+</div>
+</div>
+</footer>
+
+<div id="info-modal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/50 backdrop-blur-sm transition-opacity">
+    <div class="bg-surface p-stack-lg rounded-2xl max-w-md w-full mx-4 shadow-2xl relative transform transition-transform scale-95 opacity-0 duration-300" id="modal-content-box">
+        <button onclick="closeModal()" class="absolute top-4 right-4 text-on-surface-variant hover:text-error transition-colors">
+            <span class="material-symbols-outlined">close</span>
+        </button>
+        <h3 id="modal-title" class="font-headline-lg text-headline-lg text-primary mb-4">Title</h3>
+        <p id="modal-body" class="font-body-md text-body-md text-on-surface-variant mb-6">Details go here.</p>
+        <button onclick="closeModal()" class="w-full bg-primary text-white py-3 rounded-lg font-button hover:bg-on-primary-fixed-variant transition-colors">Understood</button>
+    </div>
+</div>
+
+<script>
+        // Simple scroll spy for navigation highlight
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('nav a');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= (sectionTop - 100)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('text-primary', 'dark:text-primary-fixed-dim', 'border-b-2', 'border-primary', 'dark:border-primary-fixed-dim', 'pb-1');
+                link.classList.add('text-on-surface-variant', 'dark:text-surface-variant');
+                if (link.getAttribute('href').includes(current)) {
+                    link.classList.add('text-primary', 'dark:text-primary-fixed-dim', 'border-b-2', 'border-primary', 'dark:border-primary-fixed-dim', 'pb-1');
+                    link.classList.remove('text-on-surface-variant', 'dark:text-surface-variant');
+                }
+            });
+        });
+
+        // Modal Functionality
+        function openModal(title, body) {
+            const modal = document.getElementById('info-modal');
+            const contentBox = document.getElementById('modal-content-box');
+            
+            // Set dynamic content
+            document.getElementById('modal-title').innerText = title;
+            document.getElementById('modal-body').innerText = body;
+            
+            // Show modal and trigger animations
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            
+            setTimeout(() => {
+                contentBox.classList.remove('scale-95', 'opacity-0');
+                contentBox.classList.add('scale-100', 'opacity-100');
+            }, 10);
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('info-modal');
+            const contentBox = document.getElementById('modal-content-box');
+            
+            // Trigger exit animations
+            contentBox.classList.remove('scale-100', 'opacity-100');
+            contentBox.classList.add('scale-95', 'opacity-0');
+            
+            // Hide modal after animation completes
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }, 300);
+        }
+    </script>
+</body></html>

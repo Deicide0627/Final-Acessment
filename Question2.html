@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Grocery List Order App | Wildhaven Sanctuary</title>
+<!-- Tailwind CSS CDN -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Fonts: Plus Jakarta Sans & Merriweather -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface-container-highest": "#e3e2df",
+            "surface-tint": "#3b6934",
+            "surface-dim": "#dbdad6",
+            "primary-fixed": "#bcf0ae",
+            "on-tertiary-fixed": "#231b00",
+            "secondary-fixed-dim": "#f4bb92",
+            "surface-container-high": "#e9e8e4",
+            "on-secondary-fixed": "#301400",
+            "surface-container-lowest": "#ffffff",
+            "surface": "#faf9f5",
+            "on-tertiary-fixed-variant": "#554500",
+            "surface-bright": "#faf9f5",
+            "inverse-on-surface": "#f2f1ed",
+            "primary-container": "#2d5a27",
+            "on-error-container": "#93000a",
+            "tertiary-container": "#c7a938",
+            "on-primary-fixed-variant": "#23501e",
+            "tertiary-fixed-dim": "#e4c451",
+            "on-error": "#ffffff",
+            "on-primary-fixed": "#002201",
+            "secondary-container": "#fdc39a",
+            "primary-fixed-dim": "#a1d494",
+            "on-tertiary-container": "#4d3e00",
+            "on-tertiary": "#ffffff",
+            "on-surface-variant": "#42493e",
+            "background": "#faf9f5",
+            "error-container": "#ffdad6",
+            "error": "#ba1a1a",
+            "outline": "#72796e",
+            "on-primary": "#ffffff",
+            "surface-container": "#efeeea",
+            "primary": "#154212",
+            "outline-variant": "#c2c9bb",
+            "secondary": "#805533",
+            "surface-container-low": "#f4f4f0",
+            "tertiary-fixed": "#ffe17a",
+            "on-secondary": "#ffffff",
+            "on-background": "#1b1c1a",
+            "tertiary": "#715c00",
+            "surface-variant": "#e3e2df",
+            "secondary-fixed": "#ffdcc5",
+            "inverse-primary": "#a1d494",
+            "on-surface": "#1b1c1a",
+            "on-secondary-container": "#794e2e",
+            "on-primary-container": "#9dd090",
+            "inverse-surface": "#2f312e",
+            "on-secondary-fixed-variant": "#653d1e"
+          },
+          borderRadius: {
+            'DEFAULT': '0.25rem',
+            'lg': '0.5rem',
+            'xl': '0.75rem',
+            '2xl': '1rem',
+            '3xl': '1.5rem',
+            'full': '9999px',
+            'custom': '8px',
+          },
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            serif: ['Merriweather', 'serif'],
+          },
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      background-color: #faf9f5;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: #1b1c1a;
+      overflow-x: hidden;
+    }
+    
+    .leaf-accent {
+      position: absolute;
+      opacity: 0.1;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .card-gradient {
+      background: linear-gradient(135deg, #ffffff 0%, #f4f4f0 100%);
+    }
+
+    .input-group:focus-within label {
+      color: #154212;
+    }
+
+    .floating-summary {
+      box-shadow: 0 -10px 40px rgba(0,0,0,0.05);
+      backdrop-filter: blur(8px);
+    }
+
+    /* Organic shadow */
+    .shadow-organic {
+      box-shadow: 0 10px 30px -12px rgba(21, 66, 18, 0.15);
+    }
+
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #f4f4f0;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #c2c9bb;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body class="min-h-screen relative pb-32">
+<!-- Decorative Background Elements -->
+<div class="leaf-accent top-0 left-0 -ml-16 -mt-16 w-64 h-64 text-primary">
+<svg viewbox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+<path d="M44.7,-76.4C58.8,-69.2,71.8,-59.1,79.6,-45.8C87.4,-32.4,90,-15.8,88.5,-0.9C87,14.1,81.3,27.3,73.1,39.6C64.9,51.8,54.1,63.1,41.1,71.4C28.2,79.7,14.1,85,0.4,84.4C-13.4,83.7,-26.8,77.1,-38.7,68.4C-50.6,59.6,-61,48.7,-68.9,36.2C-76.8,23.7,-82.1,9.6,-82.3,-4.5C-82.5,-18.6,-77.6,-32.7,-68.9,-44.6C-60.2,-56.4,-47.8,-66,-34.5,-73.6C-21.2,-81.2,-7.1,-86.7,7.1,-84.9C21.2,-83.1,42.4,-74,44.7,-76.4Z" fill="currentColor" transform="translate(100 100)"></path>
+</svg>
+</div>
+<div class="leaf-accent bottom-0 right-0 -mr-24 -mb-24 w-80 h-80 text-secondary opacity-5">
+<svg viewbox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+<path d="M37.5,-63.3C49.1,-56.9,59.3,-47.1,67.3,-35.4C75.3,-23.7,81.1,-10.1,80.5,3.3C79.8,16.8,72.7,30.2,63,41.4C53.3,52.6,41,61.7,27.5,67.7C14,73.7,-0.7,76.6,-15,74.5C-29.3,72.5,-43.3,65.5,-54.6,55.3C-65.9,45,-74.6,31.6,-78.3,16.9C-82,2.2,-80.7,-13.7,-74.8,-27.9C-68.9,-42.1,-58.4,-54.5,-45.5,-60.2C-32.6,-65.9,-17.3,-64.9,-1.4,-62.5C14.5,-60.1,25.9,-69.7,37.5,-63.3Z" fill="currentColor" transform="translate(100 100)"></path>
+</svg>
+</div>
+<div class="max-w-5xl mx-auto px-4 md:px-8 py-8 md:py-12 relative z-10">
+<!-- BEGIN: MainHeader -->
+<header class="text-center mb-12" data-purpose="header">
+<div class="inline-flex items-center justify-center mb-4 text-primary">
+<span class="material-symbols-outlined text-4xl mr-2">spa</span>
+<div class="h-px w-12 bg-outline-variant"></div>
+<span class="material-symbols-outlined text-4xl ml-2">potted_plant</span>
+</div>
+<h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-primary tracking-tight font-sans mb-4">
+        Grocery List <span class="text-secondary font-serif italic font-normal">Order App</span>
+</h1>
+<p class="text-gray-600 font-serif text-lg max-w-2xl mx-auto italic">
+        "Nurturing nature, one provision at a time. Organize your sanctuary's essentials with elegance."
+      </p>
+</header>
+<!-- END: MainHeader -->
+<main class="space-y-12">
+<!-- BEGIN: InputSection -->
+<section class="bg-white rounded-3xl p-6 md:p-8 shadow-organic border border-surface-container-highest" data-purpose="entry-form">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-end">
+<!-- Item Name Input -->
+<div class="md:col-span-5 flex flex-col gap-2 input-group">
+<label class="text-sm font-bold text-gray-500 flex items-center transition-colors" for="itemName">
+<span class="material-symbols-outlined text-lg mr-1">shopping_basket</span> Item Name
+            </label>
+<input class="w-full bg-surface-container-low border-none rounded-2xl p-4 text-lg focus:ring-2 focus:ring-primary/20 focus:bg-white transition-all placeholder:text-gray-400" id="itemName" placeholder="e.g., Apples" type="text"/>
+</div>
+<!-- Quantity Input -->
+<div class="md:col-span-3 flex flex-col gap-2 input-group">
+<label class="text-sm font-bold text-gray-500 flex items-center transition-colors" for="itemQty">
+<span class="material-symbols-outlined text-lg mr-1">production_quantity_limits</span> Quantity
+            </label>
+<input class="w-full bg-surface-container-low border-none rounded-2xl p-4 text-lg focus:ring-2 focus:ring-primary/20 focus:bg-white transition-all placeholder:text-gray-400" id="itemQty" min="1" placeholder="e.g., 5" type="number"/>
+</div>
+<!-- Price Input -->
+<div class="md:col-span-3 flex flex-col gap-2 input-group">
+<label class="text-sm font-bold text-gray-500 flex items-center transition-colors" for="itemPrice">
+<span class="material-symbols-outlined text-lg mr-1">payments</span> Price per unit (RM)
+            </label>
+<input class="w-full bg-surface-container-low border-none rounded-2xl p-4 text-lg focus:ring-2 focus:ring-primary/20 focus:bg-white transition-all placeholder:text-gray-400" id="itemPrice" min="0" placeholder="e.g., 2.00" step="0.01" type="number"/>
+</div>
+<!-- Add Button -->
+<div class="md:col-span-1">
+<button class="w-full h-[60px] bg-primary text-white rounded-2xl flex items-center justify-center shadow-lg hover:bg-primary-container hover:scale-[1.02] active:scale-95 transition-all duration-300" id="addBtn">
+<span class="material-symbols-outlined text-2xl">add</span>
+</button>
+</div>
+</div>
+</section>
+<!-- END: InputSection -->
+<!-- BEGIN: ListSection (Grid Cards) -->
+<section class="min-h-[300px]" data-purpose="items-container">
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="cartGrid">
+<!-- Item Cards will be injected here -->
+</div>
+<!-- Empty State Container -->
+<div class="flex flex-col items-center justify-center py-20 text-center" id="emptyState">
+<div class="w-48 h-48 mb-6 text-surface-dim">
+<svg fill="none" viewbox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+<circle cx="100" cy="100" r="80" stroke="currentColor" stroke-dasharray="8 8" stroke-width="2"></circle>
+<path d="M70 100L90 120L130 80" opacity="0.3" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+<path d="M100 60V140M60 100H140" opacity="0.2" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"></path>
+</svg>
+</div>
+<h3 class="text-xl font-bold text-gray-400">Your basket is waiting...</h3>
+<p class="text-gray-400 mt-2">Start adding fresh provisions for the sanctuary.</p>
+</div>
+</section>
+<!-- END: ListSection -->
+</main>
+</div>
+<!-- BEGIN: SummarySection (Floating Sticky) -->
+<footer class="fixed bottom-0 left-0 right-0 z-50 p-4 md:p-6" data-purpose="total-summary">
+<div class="max-w-4xl mx-auto">
+<div class="floating-summary bg-primary/95 text-white rounded-3xl p-4 md:p-6 flex flex-row items-center justify-between border border-white/10 shadow-2xl">
+<div class="flex items-center gap-4">
+<div class="bg-white/20 p-3 rounded-2xl">
+<span class="material-symbols-outlined text-2xl">receipt_long</span>
+</div>
+<div>
+<p class="text-primary-fixed text-xs font-bold uppercase tracking-widest">Order Summary</p>
+<h4 class="text-lg md:text-xl font-medium">Grand Total</h4>
+</div>
+</div>
+<div class="text-right">
+<span class="text-3xl md:text-4xl font-extrabold font-sans" id="grandTotal">RM 0.00</span>
+</div>
+</div>
+</div>
+</footer>
+<!-- END: SummarySection -->
+<!-- BEGIN: Application Logic -->
+<script data-purpose="app-functionality">
+    const itemNameInput = document.getElementById('itemName');
+    const itemQtyInput = document.getElementById('itemQty');
+    const itemPriceInput = document.getElementById('itemPrice');
+    const addBtn = document.getElementById('addBtn');
+    const cartGrid = document.getElementById('cartGrid');
+    const emptyState = document.getElementById('emptyState');
+    const grandTotalDisplay = document.getElementById('grandTotal');
+
+    let cart = [];
+
+    /**
+     * Updates the UI grid and total calculation
+     */
+    function updateCartUI() {
+      // Clear existing grid
+      cartGrid.innerHTML = '';
+      
+      if (cart.length === 0) {
+        emptyState.classList.remove('hidden');
+        grandTotalDisplay.textContent = 'RM 0.00';
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      let grandTotal = 0;
+
+      cart.forEach((item, index) => {
+        const itemTotal = item.quantity * item.price;
+        grandTotal += itemTotal;
+
+        const card = document.createElement('div');
+        card.className = 'group relative bg-white rounded-3xl p-6 shadow-organic border border-surface-container-high transition-all duration-300 hover:-translate-y-1 hover:shadow-xl card-gradient overflow-hidden';
+        
+        // Background decorative accent for the card
+        const deco = document.createElement('div');
+        deco.className = 'absolute -top-4 -right-4 w-16 h-16 bg-primary/5 rounded-full blur-xl group-hover:bg-primary/10 transition-colors';
+        card.appendChild(deco);
+
+        card.innerHTML += `
+          <div class="relative z-10 flex flex-col h-full">
+            <div class="flex justify-between items-start mb-4">
+              <div class="bg-surface-container p-2 rounded-xl text-primary">
+                <span class="material-symbols-outlined">eco</span>
+              </div>
+              <button onclick="removeItem(${index})" class="text-gray-400 hover:text-red-500 transition-colors p-1" title="Remove item">
+                <span class="material-symbols-outlined text-xl">delete_outline</span>
+              </button>
+            </div>
+            
+            <h3 class="text-xl font-bold text-gray-800 mb-1 truncate">${item.name}</h3>
+            <div class="flex flex-col text-sm text-gray-500 mb-4 gap-1">
+              <div class="flex items-center">
+                <span class="bg-surface-container-highest px-2 py-0.5 rounded-lg mr-2 font-semibold">x${item.quantity}</span>
+                <span>Quantity</span>
+              </div>
+              <div class="flex items-center">
+                <span class="font-semibold text-secondary mr-1">RM ${item.price.toFixed(2)}</span>
+                <span>per unit</span>
+              </div>
+            </div>
+            
+            <div class="mt-auto pt-4 border-t border-dashed border-gray-200 flex justify-between items-baseline">
+              <span class="text-xs font-bold text-gray-400 uppercase">Item Total</span>
+              <span class="text-2xl font-black text-primary">RM ${itemTotal.toFixed(2)}</span>
+            </div>
+          </div>
+        `;
+        cartGrid.appendChild(card);
+      });
+
+      grandTotalDisplay.textContent = `RM ${grandTotal.toFixed(2)}`;
+    }
+
+    /**
+     * Adds item to the cart array
+     */
+    function addItem() {
+      const name = itemNameInput.value.trim();
+      const qty = parseInt(itemQtyInput.value);
+      const price = parseFloat(itemPriceInput.value);
+
+      if (!name || isNaN(qty) || isNaN(price) || qty <= 0 || price < 0) {
+        alert('Please provide valid details (Name, Quantity > 0, Price >= 0) for your provision.');
+        return;
+      }
+
+      cart.push({
+        name: name,
+        quantity: qty,
+        price: price
+      });
+
+      // Clear inputs
+      itemNameInput.value = '';
+      itemQtyInput.value = '';
+      itemPriceInput.value = '';
+      itemNameInput.focus();
+
+      updateCartUI();
+    }
+
+    /**
+     * Removes item from the cart array by index
+     */
+    window.removeItem = function(index) {
+      cart.splice(index, 1);
+      updateCartUI();
+    }
+
+    // Event Listeners
+    addBtn.addEventListener('click', addItem);
+    
+    // Allow pressing "Enter" on any field to submit
+    [itemNameInput, itemQtyInput, itemPriceInput].forEach(input => {
+      input.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') addItem();
+      });
+    });
+  </script>
+<!-- END: Application Logic -->
+</body></html>
